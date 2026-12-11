@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    env_file: [{path: .env, required: false}]
+    environment:
+      DEMO_MODE: ${DEMO_MODE:-1}
+    ports: ["8000:8000"]
+    volumes: ["invoice-db:/app/db"]
+volumes:
+  invoice-db:

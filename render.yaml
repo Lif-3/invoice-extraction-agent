@@ -1,0 +1,12 @@
+# Render free tier: New > Blueprint, pick this repo. Runs in demo mode unless you add ANTHROPIC_API_KEY.
+services:
+  - type: web
+    name: invoice-extraction-agent
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false
